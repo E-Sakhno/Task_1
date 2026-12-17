@@ -6,7 +6,7 @@ from ingredient_types import INGREDIENT_TYPE_FILLING, INGREDIENT_TYPE_SAUCE
 
 
 class TestIngredient:
-    
+
     @pytest.mark.parametrize("ingredient_type", test_ingredient_types)
     def test_get_type_returns_type(self, ingredient_type):
         ingredient = Ingredient(ingredient_type, "Сыр", 10)
