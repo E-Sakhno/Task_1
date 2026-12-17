@@ -3,6 +3,7 @@ from unittest.mock import Mock
 
 from burger import Burger
 from data import test_burger_prices
+from ingredient_types import INGREDIENT_TYPE_SAUCE
 
 class TestBurger:
 
@@ -71,7 +72,7 @@ class TestBurger:
         burger.set_buns(bun)
 
         ingredient = Mock()
-        ingredient.get_type.return_value = "SAUCE"
+        ingredient.get_type.return_value = INGREDIENT_TYPE_SAUCE
         ingredient.get_name.return_value = "hot sauce"
         ingredient.get_price.return_value = 50
         burger.add_ingredient(ingredient)

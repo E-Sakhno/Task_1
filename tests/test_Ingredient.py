@@ -2,7 +2,7 @@ import pytest
 from ingredient import Ingredient
 
 from data import test_names, test_prices, test_ingredient_types
-import ingredient_types
+from ingredient_types import INGREDIENT_TYPE_FILLING, INGREDIENT_TYPE_SAUCE
 
 
 class TestIngredient:
@@ -14,10 +14,10 @@ class TestIngredient:
 
     @pytest.mark.parametrize("name", test_names)
     def test_get_name_returns_name(self, name):
-        ingredient = Ingredient(ingredient_types.INGREDIENT_TYPE_FILLING, name, 10)
+        ingredient = Ingredient(INGREDIENT_TYPE_FILLING, name, 10)
         assert ingredient.get_name() == name
 
     @pytest.mark.parametrize("price", test_prices)
     def test_get_price_returns_price(self, price):
-        ingredient = Ingredient(ingredient_types.INGREDIENT_TYPE_SAUCE, "Сыр", price)
+        ingredient = Ingredient(INGREDIENT_TYPE_SAUCE, "Сыр", price)
         assert ingredient.get_price() == price
