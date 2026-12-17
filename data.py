@@ -10,3 +10,12 @@ test_burger_prices = [
     (100, [50, 30]),
     (200, [100, 50]),
 ]
+
+test_burger_receipt = list(
+    zip(
+        ["black bun", "white bun", "red bun"],
+        ["hot sauce", "sour cream", "chili sauce"],
+        [100, 0, 50],
+        [100, 0, 50],
+    )
+)

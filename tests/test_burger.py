@@ -2,7 +2,7 @@ import pytest
 from unittest.mock import Mock
 
 from burger import Burger
-from data import test_burger_prices
+from data import test_burger_prices, test_burger_receipt
 from ingredient_types import INGREDIENT_TYPE_SAUCE
 
 class TestBurger:
@@ -63,26 +63,30 @@ class TestBurger:
 
         assert burger.get_price() == expected_price
 
-    def test_get_receipt_returns_correct_receipt(self):
+    @pytest.mark.parametrize(
+        "bun_name, ingredient_name, bun_price, sause_price", test_burger_receipt)
+    def test_get_receipt_returns_correct_receipt(
+        self, bun_name, ingredient_name, bun_price, sause_price
+    ):
         burger = Burger()
 
         bun = Mock()
-        bun.get_name.return_value = "black bun"
-        bun.get_price.return_value = 100
+        bun.get_name.return_value = bun_name
+        bun.get_price.return_value = bun_price
         burger.set_buns(bun)
 
         ingredient = Mock()
         ingredient.get_type.return_value = INGREDIENT_TYPE_SAUCE
-        ingredient.get_name.return_value = "hot sauce"
-        ingredient.get_price.return_value = 50
+        ingredient.get_name.return_value = ingredient_name
+        ingredient.get_price.return_value = sause_price
         burger.add_ingredient(ingredient)
 
         expected_receipt = (
-            "(==== black bun ====)\n"
-            "= sauce hot sauce =\n"
-            "(==== black bun ====)\n"
+            f"(==== {bun_name} ====)\n"
+            f"= sauce {ingredient_name} =\n"
+            f"(==== {bun_name} ====)\n"
             "\n"
-            "Price: 250"
+            f"Price: {bun_price * 2 + sause_price}"
         )
 
         assert burger.get_receipt() == expected_receipt
