@@ -1,9 +1,9 @@
 import pytest
 from unittest.mock import Mock
 
-from burger import Burger
+from praktikum.burger import Burger
 from data import test_burger_prices, test_burger_receipt
-from ingredient_types import INGREDIENT_TYPE_SAUCE
+from praktikum.ingredient_types import INGREDIENT_TYPE_SAUCE
 
 class TestBurger:
 

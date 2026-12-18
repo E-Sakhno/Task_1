@@ -1,8 +1,8 @@
 import pytest
-from ingredient import Ingredient
+from praktikum.ingredient import Ingredient
 
 from data import test_names, test_prices, test_ingredient_types
-from ingredient_types import INGREDIENT_TYPE_FILLING, INGREDIENT_TYPE_SAUCE
+from praktikum.ingredient_types import INGREDIENT_TYPE_FILLING, INGREDIENT_TYPE_SAUCE
 
 
 class TestIngredient:

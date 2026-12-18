@@ -1,4 +1,4 @@
-from database import Database
+from praktikum.database import Database
 from data import mock_buns, mock_ingredients
 
 
