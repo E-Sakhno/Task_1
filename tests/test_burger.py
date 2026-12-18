@@ -64,9 +64,9 @@ class TestBurger:
         assert burger.get_price() == expected_price
 
     @pytest.mark.parametrize(
-        "bun_name, ingredient_name, bun_price, sause_price", test_burger_receipt)
+        "bun_name, ingredient_name, bun_price, sauce_price", test_burger_receipt)
     def test_get_receipt_returns_correct_receipt(
-        self, bun_name, ingredient_name, bun_price, sause_price
+        self, bun_name, ingredient_name, bun_price, sauce_price
     ):
         burger = Burger()
 
@@ -78,7 +78,7 @@ class TestBurger:
         ingredient = Mock()
         ingredient.get_type.return_value = INGREDIENT_TYPE_SAUCE
         ingredient.get_name.return_value = ingredient_name
-        ingredient.get_price.return_value = sause_price
+        ingredient.get_price.return_value = sauce_price
         burger.add_ingredient(ingredient)
 
         expected_receipt = (
@@ -86,7 +86,7 @@ class TestBurger:
             f"= sauce {ingredient_name} =\n"
             f"(==== {bun_name} ====)\n"
             "\n"
-            f"Price: {bun_price * 2 + sause_price}"
+            f"Price: {bun_price * 2 + sauce_price}"
         )
 
         assert burger.get_receipt() == expected_receipt
